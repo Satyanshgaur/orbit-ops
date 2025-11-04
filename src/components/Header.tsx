@@ -1,16 +1,27 @@
 import { Satellite } from "lucide-react";
-import { Link, useLocation } from "react-router-dom"; // Add these imports
+import { Link, useLocation } from "react-router-dom";
 
 const Header = () => {
   const location = useLocation();
+
   const navItems = [
-    { label: "Home", href: "/home" },
-    { label: "Live Map", href: "/map" },
-    { label: "Forecast", href: "/forecast" },
-    { label: "Alerts", href: "/alerts" },
-    { label: "About", href: "/about" },
-    { label: "Profile", href: "/profile" }
+    { label: "Home", href: "#home" },
+    { label: "Live Map", href: "#map" },
+    { label: "Forecast", href: "#forecast" },
+    { label: "Alerts", href: "#alerts" },
+    { label: "About", href: "#about" },
+    { label: "Profile", href: "#profile" }
   ];
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const sectionId = href.replace("#", "");
+    const section = document.getElementById(sectionId);
+
+    if (section) {
+      e.preventDefault();
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-800 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/95 shadow-lg">
