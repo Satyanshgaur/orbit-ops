@@ -39,15 +39,16 @@ const Header = () => {
 
           <nav className="flex flex-wrap items-center justify-end gap-2">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.label}
-                to={item.href}
-                className={`flex items-center justify-center gap-2 rounded-md px-3 h-9 text-sm font-medium transition-colors hover:text-white hover:bg-gray-800 ${
-                  location.pathname === item.href ? "text-white bg-gray-800" : "text-gray-300"
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`flex items-center justify-center gap-2 rounded-md px-3 h-9 text-sm font-medium transition-colors hover:text-white hover:bg-gray-800 cursor-pointer ${
+                  location.hash === item.href ? "text-white bg-gray-800" : "text-gray-300"
                 }`}
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
           </nav>
         </div>
