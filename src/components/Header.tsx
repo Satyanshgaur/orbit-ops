@@ -28,6 +28,13 @@ const Header = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
+            <Link
+              to="/"
+              className="flex items-center justify-center w-9 h-9 rounded-md text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+              title="Back to landing page"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
             <div className="flex items-center space-x-2">
               <Satellite className="h-8 w-8 text-blue-400" />
               <div>
