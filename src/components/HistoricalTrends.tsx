@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, TrendingUp } from "lucide-react";
 
-const ForecastChart = () => {
+const HistoricalTrends = () => {
   const forecastData = [
     { time: "00:00", aqi: 82, pm25: 24.1, o3: 65, no2: 38, temp: 22, humidity: 68 },
     { time: "03:00", aqi: 78, pm25: 22.8, o3: 62, no2: 35, temp: 20, humidity: 72 },
@@ -78,7 +78,7 @@ const ForecastChart = () => {
   const minAQI = Math.min(...forecastData.map(d => d.aqi));
 
   return (
-    <section id="forecast" className="py-12 bg-gradient-to-b from-blue-50 to-white">
+    <section id="trends" className="py-12 bg-gradient-to-b from-blue-50 to-white">
       <style>{`
         .stat-card {
           transition: all 0.3s ease;
@@ -249,4 +249,4 @@ const ForecastChart = () => {
   );
 };
 
-export default ForecastChart;
+export default HistoricalTrends;
