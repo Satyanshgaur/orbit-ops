@@ -292,7 +292,7 @@ export default function InteractiveMap() {
     mapLayer === "aqi" ? "Ground AQI Data" : "Satellite AQI Data";
 
   return (
-    <div className="relative flex h-screen w-full overflow-hidden bg-[#F8F9FD]">
+    <section id="map" className="relative flex h-screen w-full overflow-hidden bg-[#F8F9FD]">
       <Card className="relative flex h-full flex-1 flex-col rounded-none border-0">
         <CardContent className="p-4 h-full">
           <MapContainer
@@ -459,6 +459,6 @@ export default function InteractiveMap() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
